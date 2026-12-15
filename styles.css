@@ -173,6 +173,41 @@ h1, h2, h3, p, ul { margin: 0; }
 .intro:hover .name { -webkit-text-stroke-color: var(--c); }
 .hello:hover, .tagline:hover { background: var(--c); }
 
+/* Ryan's photo, taped into the name panel with dotted ink tape.
+   Black and white at rest; the color copy wipes in on hover. */
+.intro { min-height: 440px; }
+.intro > .snap {
+  position: absolute;
+  z-index: 0;
+  margin: 0;
+  top: 40px;
+  right: 28px;
+  width: 44%;
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--ink);
+  background: var(--white);
+  transform: rotate(-2deg);
+}
+.snap img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.snap .bw { filter: grayscale(1) contrast(1.35) brightness(1.05); }
+.snap .col { clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.6, 0, .2, 1); }
+.intro:hover .snap .col { clip-path: inset(0 0 0 0); }
+.tape {
+  position: absolute;
+  z-index: 1;
+  width: 64px;
+  height: 22px;
+  background: radial-gradient(rgba(255, 255, 255, .28) 1px, transparent 1.3px) 0 0 / 5px 5px, var(--ink);
+  clip-path: polygon(0 0, 5px 14%, 0 29%, 5px 43%, 0 57%, 4px 71%, 0 86%, 6px 100%, 100% 100%, calc(100% - 5px) 86%, calc(100% - 1px) 71%, calc(100% - 5px) 57%, calc(100% - 1px) 43%, calc(100% - 5px) 29%, 100% 14%, calc(100% - 4px) 0);
+  pointer-events: none;
+}
+.t-a { top: -8px; left: -22px; transform: rotate(-42deg); }
+.t-b { top: -8px; right: -22px; transform: rotate(42deg); }
+.t-c { bottom: -8px; left: -22px; transform: rotate(42deg); }
+.t-d { bottom: -8px; right: -22px; transform: rotate(-42deg); }
+.intro > .name { z-index: 2; }
+.intro > .hello, .intro > .tagline { z-index: 3; }
+
 /* ---------- Left: icon tiles ---------- */
 
 .tiles {
@@ -499,6 +534,7 @@ a.project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 /* Phones can't hover: boxes light up while tapped */
 @media (hover: none) {
   .project:active, .hobby:active, .job:active, .links a:active { background: var(--c); }
+  .intro:active .snap .col { clip-path: inset(0 0 0 0); }
 }
 
 /* ---------- Phone + small tablet ---------- */
@@ -506,6 +542,8 @@ a.project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 @media (max-width: 640px) {
   .page { padding: 16px; gap: 20px; }
   .intro { padding: 32px 22px 26px; }
+  .intro { min-height: 0; }
+  .intro > .snap { position: relative; top: auto; right: auto; width: 70%; margin: 10px 0 12px 8%; }
   .name { font-size: 80px; }
   .tiles { gap: 16px 6px; }
   .tile .ic { width: 68px; height: 68px; }
