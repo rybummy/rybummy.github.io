@@ -18,12 +18,12 @@ When he does, update this file in the same change so it stays the source of trut
 | `themes/manga-mix/`, `themes/ink-panels/`, `themes/soft-sky/` | Archived earlier themes (own `index.html` + `styles.css`, share `script.js` and `assets/`). Keep them in sync only if Ryan asks. |
 | `assets/tex/*.png` | Ink textures used by the archived X4 theme (original, generated). |
 | `assets/Ryan_Xu_Resume.pdf` | The resume linked from the Resume panel. |
-| `assets/ryan-portrait.jpg` | Ryan's photo (4:5 crop of his sunset headshot), taped into the name panel. |
+| `assets/ryan-portrait.jpg` | Ryan's photo (4:5 crop of his sunset headshot), taped into the name panel in full color. |
 | `assets/resume-preview.jpg` | Page-one image of the resume (820px wide). Regenerate when the PDF changes. |
 
 ## Design: "H1 · Hand-inked"
 
-A black-and-white printed manga page where the linework is drawn by hand-like pen strokes. `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. No color except the pixel icons on hover/active and Ryan's photo on hover. Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
+A printed manga page where the linework is drawn by hand-like pen strokes, in black and white except for Ryan's full-color photo ("Mono", Dec 15; Ryan tried per-section heading colors and chose this instead). `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. Color comes only from Ryan's full-color photo and the pixel icons (on hover/active). Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
 **No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy). Screentone dots only as a light accent, never dominant.
 
 Archived themes (standalone pages, marked noindex, share `script.js` and `assets/`):
@@ -60,14 +60,14 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 - Light screentone dots: the name panel's sky band and tile hover only.
 - About Me is a large oval speech bubble. On desktop its tail runs from the bubble across both panel borders to Ryan's face in the photo; on phones it points down. "Hi, I'm" is a thought bubble (oval plus two small circles toward the photo).
 - Active tile: hand-drawn focus lines; hobbies hover: focus lines. Work-in-progress project: solid black panel. Buttons and contact rows fill black on hover.
-- Ryan's photo: right side of the name panel, tilted −2°, held by four solid black tape strips. Black and white at rest; the color photo wipes in on hover. On phones it sits above the name.
+- Ryan's photo: right side of the name panel, tilted −2°, always full color (Ryan rejected B&W and a painted/drawn filter), held by four strips of masking tape (cream paper, torn ends, no outline; Ryan found outlined translucent tape buggy). On phones it sits above the name.
 - Motion is off under `prefers-reduced-motion`.
 
 ### Icons
 - 12×12 pixel art (`<rect>`s, crispEdges), 40px, original art; don't copy sprites from any game.
 
 ### Don'ts
-- No emoji, gradient washes, colored accents, dark mode, extra fonts.
+- No emoji, gradient washes, colored accents or headings, dark mode, extra fonts.
 - No Japanese text, sound effects, or illustrated characters. Don't flood panels with screentone dots.
 - No hatching or lines behind paragraphs.
 - No frameworks or build tools unless Ryan asks; keep it readable by hand.
