@@ -68,6 +68,7 @@ All text is ink on white or on a hover color (all pass 4.5:1).
 
 ## Content rules
 - Ryan approves all copy. The About Me paragraph and the three experience headlines are his exact words: don't rewrite them.
+- Each experience entry can carry a short personal reflection in `<p class="story">` paragraphs under the headline, above the resume bullets. These are Ryan's own words (typo fixes only): don't rewrite them.
 - When Ryan says "add" something, add it; don't replace existing items.
 - Projects order: the work-in-progress tutor bot first, then the rest.
 - A project with a public link is an `<a class="project" href="...">` with a "View on GitHub ↗" line; one without is a `<div class="project">` with no link line.

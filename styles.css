@@ -357,6 +357,7 @@ h2 {
 .what h3 { font-size: 21px; font-weight: 800; }
 .what .role { font-size: 15px; font-weight: 600; color: var(--muted); }
 .what .headline { font-size: 17px; line-height: 1.5; font-weight: 700; }
+.what .story { font-size: 15px; line-height: 1.6; color: var(--ink-3); }
 .what ul {
   padding-left: 20px;
   display: flex;
@@ -366,7 +367,7 @@ h2 {
   line-height: 1.55;
   color: var(--ink-3);
 }
-.job:hover .when, .job:hover .role, .job:hover .what ul { color: var(--ink); }
+.job:hover .when, .job:hover .role, .job:hover .what ul, .job:hover .story { color: var(--ink); }
 
 /* Projects + hobbies: inked panels with a dotted shadow */
 .grid { display: grid; gap: 18px; isolation: isolate; }
