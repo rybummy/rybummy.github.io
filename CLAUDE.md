@@ -1,6 +1,6 @@
 # rybummy.github.io: Ryan Xu's personal site
 
-Live at https://rybummy.github.io. Plain HTML, CSS and a few lines of JS. No build step, no framework, no dependencies.
+Live at https://rybummy.github.io. Plain HTML, CSS and a little JS. No build step, no framework; the one library (perfect-freehand, MIT) is inlined in `ink.js`.
 GitHub Pages serves the `main` branch as-is, so merging to `main` publishes.
 
 Ryan cares a lot about design. **Keep the look exactly as described here unless Ryan asks for a change.**
@@ -13,22 +13,24 @@ When he does, update this file in the same change so it stays the source of trut
 | `index.html` | All content. Every section is a `<section class="panel" id="...">` inside `<main>`. |
 | `styles.css` | All styling. Design tokens are the CSS variables at the top in `:root`. |
 | `script.js` | Tab switching only (shows one panel, syncs the URL hash, marks the active tile). |
+| `ink.js` | Draws the hand-inked frames, bubbles, hatching and focus lines (see Ink rules). |
 | `assets/icons/*.svg` | The six pixel-art nav icons (12×12 grid, original art). |
-| `themes/ink-panels/`, `themes/soft-sky/` | Archived earlier themes (own `index.html` + `styles.css`, share `script.js` and `assets/`). Keep them in sync only if Ryan asks. |
-| `assets/tex/*.png` | Ink textures (hatching, focus lines, brush rule), original and generated. |
+| `themes/manga-mix/`, `themes/ink-panels/`, `themes/soft-sky/` | Archived earlier themes (own `index.html` + `styles.css`, share `script.js` and `assets/`). Keep them in sync only if Ryan asks. |
+| `assets/tex/*.png` | Ink textures used by the archived X4 theme (original, generated). |
 | `assets/Ryan_Xu_Resume.pdf` | The resume linked from the Resume panel. |
 | `assets/ryan-portrait.jpg` | Ryan's photo (4:5 crop of his sunset headshot), taped into the name panel. |
 | `assets/resume-preview.jpg` | Page-one image of the resume (820px wide). Regenerate when the PDF changes. |
 
-## Design: "X4 · Manga mix"
+## Design: "H1 · Hand-inked"
 
-A black-and-white printed manga page. Thin, slightly shaky ink frames, tight white gutters, hand-lettered speech bubbles, and each panel shaded with a different ink technique (pen cross-hatching, flat greys, solid black, focus lines, one light screentone), the way one manga page mixes them. No color except the pixel icons on hover/active and Ryan's photo on hover. Live since Dec 15, 2026 (Ryan picked X4 from the mockup canvas because the previous theme read "comic, not manga" and overused dots).
-**No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy). Don't lean on screentone dots: Ryan said they were overused.
+A black-and-white printed manga page where the linework is drawn by hand-like pen strokes. `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. No color except the pixel icons on hover/active and Ryan's photo on hover. Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
+**No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy). Screentone dots only as a light accent, never dominant.
 
 Archived themes (standalone pages, marked noindex, share `script.js` and `assets/`):
-- `themes/ink-panels/`: "M2c · Ink panels" (B&W with a color flood on hover), live Dec 15 before X4.
+- `themes/manga-mix/`: "X4 · Manga mix" (PNG textures, Patrick Hand SC lettering), live Dec 15 before H1.
+- `themes/ink-panels/`: "M2c · Ink panels" (B&W with a color flood on hover).
 - `themes/soft-sky/`: "S2 · Soft sky", the first theme.
-To switch back, copy that folder's `index.html` and `styles.css` to the root and change their `../../` paths back to plain ones.
+To switch back, copy that folder's `index.html` and `styles.css` to the root, change their `../../` paths back to plain ones, and drop the `ink.js` script tag if the theme doesn't use it.
 
 ### Layout
 - Unchanged: left third = name panel on top, 3×2 icon tiles below; right two-thirds = one content card showing the active section.
@@ -43,27 +45,22 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root and
 | `--white` | `#ffffff` | Panels |
 | `--ink` | `#121212` | Lines, headings, text, solid-black panels |
 | `--ink-2` / `--ink-3` / `--muted` | `#1c1c1c` / `#2e2e2e` / `#4a4a4a` | Body copy and meta |
-| `--g1` / `--g2` / `--g3` | `#f2f2f0` / `#dcdcda` / `#9b9b99` | Flat grey shading (hover, sky band) |
+| `--g1` / `--g2` / `--g3` | `#f2f2f0` / `#dcdcda` / `#9b9b99` | Flat grey shading (hover) |
 
 ### Type
 - **Anton**: the name and h2 headings.
-- **Patrick Hand SC** (`--letter`), uppercase: hand lettering for speech bubbles, narration boxes (tagline, dates, chips, kickers), tile labels, buttons, contact labels.
+- **Comic Neue Bold** (`--letter`), uppercase: manga-style lettering for speech bubbles, narration boxes (tagline, dates, chips, kickers), tile labels, buttons, contact labels. Ryan chose it over Itim and Patrick Hand SC because it's closest to the lettering in his manga references.
 - **Archivo**: body copy.
 - No other fonts.
 
-### Panels, lettering and shading
-- Frames: 2.25px ink borders roughened by the `#ink` SVG filter at the top of `<body>` (`scale="2.2"`, `baseFrequency="0.03"`): shaky, but not too shaky.
-- About Me is a big oval speech bubble (curved SVG tail) in lettering; "Hi, I'm" is a small oval bubble; the tagline, dates and chips are square narration boxes.
-- Shading, by panel (textures are original procedural PNGs in `assets/tex/`, regenerated with a script, not copied art):
-  - Name panel: flat grey sky band (`--g1`, top 46%) with light pen cross-hatching (`xh-fade-l.png`) and the generated speed lines (inline SVG).
-  - h2: dry-brush underline (`brush-rule.png`).
-  - Card: light hatching in the top-right corner (`xh-corner-l.png`).
-  - Tiles: flat grey on hover; the active tile gets focus lines (`focus.png`) and a boxed label; icons grayscale at rest, color on hover/active.
-  - Experience entries: white, flat grey on hover. Never put hatching or lines behind paragraphs.
-  - Projects: the work-in-progress project is a solid black panel spanning the row; others go flat grey with a small hatched corner on hover.
-  - Hobbies: three panels, three techniques: cross-hatching, solid black, one light screentone; focus lines on hover.
-  - Buttons and contact rows fill solid black on hover.
-- Ryan's photo: right side of the name panel, tilted −2°, held by four solid black tape strips with torn ends. Black and white at rest; the color photo wipes in on hover. On phones it sits above the name.
+### Ink rules (`ink.js`, settings in the `O` object at the bottom)
+- Frames: four even-width ink bands per panel with square caps, so corners are solid. Ryan does not want corners that thin, taper or overshoot.
+- Drawing must look identical on every tab and visit: strokes are seeded from the element's selector, section and index, never from its size. Don't add anything that changes layout between tabs (e.g. tile labels keep a fixed box).
+- Shading is orderly parallel hatching (one direction, evenly spaced, lines fade out gradually): name panel sky, card top-right corner, first hobby panel, small corner on project hover. No random cross-hatch patches (Ryan disliked them).
+- Light screentone dots: the name panel's sky band and tile hover only.
+- About Me is a large oval speech bubble. On desktop its tail runs from the bubble across both panel borders to Ryan's face in the photo; on phones it points down. "Hi, I'm" is a thought bubble (oval plus two small circles toward the photo).
+- Active tile: hand-drawn focus lines; hobbies hover: focus lines. Work-in-progress project: solid black panel. Buttons and contact rows fill black on hover.
+- Ryan's photo: right side of the name panel, tilted −2°, held by four solid black tape strips. Black and white at rest; the color photo wipes in on hover. On phones it sits above the name.
 - Motion is off under `prefers-reduced-motion`.
 
 ### Icons
@@ -72,6 +69,7 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root and
 ### Don'ts
 - No emoji, gradient washes, colored accents, dark mode, extra fonts.
 - No Japanese text, sound effects, or illustrated characters. Don't flood panels with screentone dots.
+- No hatching or lines behind paragraphs.
 - No frameworks or build tools unless Ryan asks; keep it readable by hand.
 - No placeholder text on the live site.
 
