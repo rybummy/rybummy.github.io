@@ -272,6 +272,9 @@ h2 {
   letter-spacing: .005em;
   text-transform: uppercase;
 }
+.panel-note { margin-top: -14px; font-size: 15px; color: var(--muted); }
+.panel-note a { font-weight: 800; text-underline-offset: 3px; }
+.panel-note a:hover { text-decoration-thickness: 2px; }
 
 .lead { font-size: 19px; line-height: 1.62; color: var(--ink-2); }
 .body { font-size: 17px; line-height: 1.6; color: var(--ink-3); }
