@@ -68,6 +68,7 @@ All text is ink on white or on a hover color (all pass 4.5:1).
 
 ## Content rules
 - Ryan approves all copy. The About Me paragraph and the three experience headlines are his exact words: don't rewrite them.
+- Professional experience opens with a one-line `.panel-note` link to the Resume tab ("Just want the bullet points? See my resume →"), approved wording pending.
 - Each experience entry can carry a short personal reflection in `<p class="story">` paragraphs under the headline. When an entry has one, Ryan may drop its resume bullets (CVS has none). These are Ryan's own words (typo fixes only): don't rewrite them.
 - When Ryan says "add" something, add it; don't replace existing items.
 - Projects order: the work-in-progress tutor bot first, then the rest.
