@@ -14,63 +14,70 @@ When he does, update this file in the same change so it stays the source of trut
 | `styles.css` | All styling. Design tokens are the CSS variables at the top in `:root`. |
 | `script.js` | Tab switching only (shows one panel, syncs the URL hash, marks the active tile). |
 | `assets/icons/*.svg` | The six pixel-art nav icons (12×12 grid, original art). |
-| `themes/soft-sky/` | Archived previous theme (its own `index.html` + `styles.css`, shares `script.js` and `assets/`). Keep its copy in sync only if Ryan asks. |
+| `themes/ink-panels/`, `themes/soft-sky/` | Archived earlier themes (own `index.html` + `styles.css`, share `script.js` and `assets/`). Keep them in sync only if Ryan asks. |
+| `assets/tex/*.png` | Ink textures (hatching, focus lines, brush rule), original and generated. |
 | `assets/Ryan_Xu_Resume.pdf` | The resume linked from the Resume panel. |
 | `assets/ryan-portrait.jpg` | Ryan's photo (4:5 crop of his sunset headshot), taped into the name panel. |
 | `assets/resume-preview.jpg` | Page-one image of the resume (820px wide). Regenerate when the PDF changes. |
 
-## Design: "M2c · Ink panels"
+## Design: "X4 · Manga mix"
 
-Black-and-white manga ink, with color only on interaction: every box floods with its own color when hovered. Live since Dec 15, 2026, when Ryan asked to try it on the real site (from the mockup canvas).
-Loosely inspired by manga art (inked linework, speed lines, screentone, speech bubbles, condensed block type). **No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy).
+A black-and-white printed manga page. Thin, slightly shaky ink frames, tight white gutters, hand-lettered speech bubbles, and each panel shaded with a different ink technique (pen cross-hatching, flat greys, solid black, focus lines, one light screentone), the way one manga page mixes them. No color except the pixel icons on hover/active and Ryan's photo on hover. Live since Dec 15, 2026 (Ryan picked X4 from the mockup canvas because the previous theme read "comic, not manga" and overused dots).
+**No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy). Don't lean on screentone dots: Ryan said they were overused.
 
-The previous theme, "S2 · Soft sky", is archived as a standalone page at `themes/soft-sky/` (live at `/themes/soft-sky/`, marked noindex). To switch back, copy `themes/soft-sky/index.html` and `styles.css` to the root and change their `../../` paths back to plain ones.
+Archived themes (standalone pages, marked noindex, share `script.js` and `assets/`):
+- `themes/ink-panels/`: "M2c · Ink panels" (B&W with a color flood on hover), live Dec 15 before X4.
+- `themes/soft-sky/`: "S2 · Soft sky", the first theme.
+To switch back, copy that folder's `index.html` and `styles.css` to the root and change their `../../` paths back to plain ones.
 
 ### Layout
 - Unchanged: left third = name panel on top, 3×2 icon tiles below; right two-thirds = one content card showing the active section.
 - Default section is About Me. Links: `/#about`, `/#experience`, `/#projects`, `/#hobbies`, `/#resume`, `/#contact`.
 - At ≥1000px the left column is sticky. Below that it stacks above the card; tapping a tile scrolls to the card.
-- At ≤640px: name 80px, h2 50px, tiles 68px, experience date stacks above the role.
+- Gutters between panels are `--gutter` (12px), like a manga page.
 
-### Color tokens (`styles.css` `:root`)
+### Tokens (`styles.css` `:root`)
 | Token | Hex | Use |
 |---|---|---|
-| `--paper` | `#fbfaf6` | Page background |
-| `--white` | `#ffffff` | Panels, tiles, cards |
-| `--ink` | `#141414` | All lines, headings, main text, date and badge boxes |
-| `--ink-2` / `--ink-3` | `#1f1f1f` / `#333333` | Lead / body copy |
-| `--muted` | `#4d4d4d` | Meta, locations, roles |
-| `--c-peach` `--c-yellow` `--c-cyan` `--c-green` `--c-violet` `--c-coral` | `#ffc49a` `#ffd84d` `#7fdcec` `#9be39f` `#c9b8ff` `#ff9f8c` | Hover floods only. Each box sets `--c` to one of them |
-
-Color appears only on hover, focus, tap or the active tile. At rest the page is black and white, and the pixel icons are grayscale.
-All text is ink on white or on a hover color (all pass 4.5:1).
+| `--paper` | `#fdfdfb` | Page background (the gutters) |
+| `--white` | `#ffffff` | Panels |
+| `--ink` | `#121212` | Lines, headings, text, solid-black panels |
+| `--ink-2` / `--ink-3` / `--muted` | `#1c1c1c` / `#2e2e2e` / `#4a4a4a` | Body copy and meta |
+| `--g1` / `--g2` / `--g3` | `#f2f2f0` / `#dcdcda` / `#9b9b99` | Flat grey shading (hover, sky band) |
 
 ### Type
-- **Anton** for the name (112px, uppercase, white 12px stroke halo so it reads over speed lines), h2 (72px, uppercase) and hobby cards.
-- **Archivo** for everything else (400–900). Labels, kickers, chips, buttons: uppercase, 700–800, +0.03–0.06em.
+- **Anton**: the name and h2 headings.
+- **Patrick Hand SC** (`--letter`), uppercase: hand lettering for speech bubbles, narration boxes (tagline, dates, chips, kickers), tile labels, buttons, contact labels.
+- **Archivo**: body copy.
 - No other fonts.
 
-### Shape, texture and motion
-- Square corners everywhere except the About speech bubble (44px radius with a tail).
-- `.inked` boxes get a hand-drawn wobbly 3px border from the `#ink` SVG filter (`feTurbulence` + `feDisplacementMap`) defined at the top of `<body>`.
-- Ryan's photo sits in the name panel (right side, tilted −2°, 3px ink border), held by four dotted black "ink tape" corners with torn ends. Black and white at rest; the color photo wipes in left to right on hover. On phones it sits above the name.
-- Speed lines behind the name are a generated SVG (original art). Screentone dots fade from the card's top-right corner.
-- Hover flood = `var(--tone), var(--c)` (color plus a light halftone). Project and hobby cards also show a dotted offset shadow.
-- Tile hover: lift 4px, tilt −4°. Panels slide in 14px from the left. Everything turns off under `prefers-reduced-motion`.
+### Panels, lettering and shading
+- Frames: 2.25px ink borders roughened by the `#ink` SVG filter at the top of `<body>` (`scale="2.2"`, `baseFrequency="0.03"`): shaky, but not too shaky.
+- About Me is a big oval speech bubble (curved SVG tail) in lettering; "Hi, I'm" is a small oval bubble; the tagline, dates and chips are square narration boxes.
+- Shading, by panel (textures are original procedural PNGs in `assets/tex/`, regenerated with a script, not copied art):
+  - Name panel: flat grey sky band (`--g1`, top 46%) with light pen cross-hatching (`xh-fade-l.png`) and the generated speed lines (inline SVG).
+  - h2: dry-brush underline (`brush-rule.png`).
+  - Card: light hatching in the top-right corner (`xh-corner-l.png`).
+  - Tiles: flat grey on hover; the active tile gets focus lines (`focus.png`) and a boxed label; icons grayscale at rest, color on hover/active.
+  - Experience entries: white, flat grey on hover. Never put hatching or lines behind paragraphs.
+  - Projects: the work-in-progress project is a solid black panel spanning the row; others go flat grey with a small hatched corner on hover.
+  - Hobbies: three panels, three techniques: cross-hatching, solid black, one light screentone; focus lines on hover.
+  - Buttons and contact rows fill solid black on hover.
+- Ryan's photo: right side of the name panel, tilted −2°, held by four solid black tape strips with torn ends. Black and white at rest; the color photo wipes in on hover. On phones it sits above the name.
+- Motion is off under `prefers-reduced-motion`.
 
 ### Icons
-- 12×12 pixel art (`<rect>`s, crispEdges), 40px in a 76px tile, outline `#3a2e39`, warm fills. Shown grayscale at rest, full color on hover and when active.
-- Original art; don't copy sprites from any game.
+- 12×12 pixel art (`<rect>`s, crispEdges), 40px, original art; don't copy sprites from any game.
 
 ### Don'ts
-- No emoji, gradient washes, left-border accent cards, dark mode, extra fonts.
-- No Japanese text, sound effects, or illustrated characters.
+- No emoji, gradient washes, colored accents, dark mode, extra fonts.
+- No Japanese text, sound effects, or illustrated characters. Don't flood panels with screentone dots.
 - No frameworks or build tools unless Ryan asks; keep it readable by hand.
 - No placeholder text on the live site.
 
 ## Content rules
 - Ryan approves all copy. The About Me paragraph and the three experience headlines are his exact words: don't rewrite them.
-- Professional experience opens with a one-line `.panel-note` link to the Resume tab ("Just want the bullet points? See my resume →"), approved wording pending.
+- Professional experience opens with a one-line `.panel-note` link to the Resume tab ("Just want the bullet points? See my resume →"), approved by Ryan.
 - Each experience entry can carry a short personal reflection in `<p class="story">` paragraphs under the headline. When an entry has one, Ryan may drop its resume bullets (CVS has none). These are Ryan's own words (typo fixes only): don't rewrite them.
 - When Ryan says "add" something, add it; don't replace existing items.
 - Projects order: the work-in-progress tutor bot first, then the rest.
