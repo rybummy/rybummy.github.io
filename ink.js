@@ -195,18 +195,6 @@ function inkPage(root, O, getStroke) {
     const circ = (cx, cy, rr) => { const pts = []; for (let i = 0; i <= 22; i++) { const a = i / 20 * 6.2832; pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, .7]); } addPath(g, 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z', '', 'var(--white)'); addPath(g, pen(pts, W * .7, {})); };
     circ(w + 9, h * .2, 5); circ(w + 22, -6, 3.2);
   });
-  // Optional marker swipe behind each heading line (O.hl), in var(--hl)
-  if (O.hl) each('.panel h2', (el, w, h, r) => {
-    const rg = document.createRange(); rg.selectNodeContents(el);
-    const box = el.getBoundingClientRect(), k = w / box.width, rects = Array.from(rg.getClientRects()).filter((q) => q.width > 2);
-    const g = svgIn(el, -1, 'hl'); g.style.color = 'var(--hl)';
-    rects.forEach((q) => {
-      const x0 = (q.left - box.left) * k - 6, x1 = (q.right - box.left) * k + 8, th = q.height * k;
-      const y = (q.top - box.top) * k + th * (O.hl.y || .62), sz = th * (O.hl.size || .42);
-      const pts = line([x0, y + (r() - .5) * 4], [x1, y + (r() - .5) * 6], 1, r, { wob: .8, bow: 2.5, pr: [.85, .05] });
-      addPath(g, pen(pts, sz, { thin: .15, t0: 0, t1: 0 }));
-    });
-  });
   each('.panel h2', (el, w, h, r) => { const g = svgIn(el, 1, 'rule'); const pts = line([0, h - 3], [Math.min(w, el.parentNode.offsetWidth) - r() * 20, h - 3 + (r() - .5) * 2], 3, r, { wob: .6, bow: 1.4, pr: [.9, .1] }); strokesOf(pts, W * 1.45, r, { t0: 2, t1: 60 }).forEach((d) => addPath(g, d)); });
 }
 

@@ -1,5 +1,5 @@
 /* =========================================================
-   Ryan Xu, personal site. Design: "H1 · Hand-inked".
+   Ryan Xu, personal site. Design: "H1 · Hand-inked", with section colors (C2).
    Frames, bubbles, hatching and focus lines are drawn as pen
    strokes by ink.js; this file sets everything else.
    A printed manga page: thin shaky ink frames, tight white
@@ -112,15 +112,12 @@ h1, h2, h3, p, ul { margin: 0; }
   font-family: var(--letter); font-size: 19px; line-height: 1.2; text-transform: uppercase;
 }
 
-/* Photo, taped in with dotted ink tape */
+/* Photo, full color, taped in with translucent tape */
 .intro > .snap {
   position: absolute; z-index: 0; margin: 0; top: 36px; right: 26px; width: 44%; aspect-ratio: 4 / 5;
   border: 2.25px solid var(--ink); background: var(--white); transform: rotate(-2deg);
 }
 .snap img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.snap .drawn { filter: none; }
-.snap .col { clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.6, 0, .2, 1); }
-.intro:hover .snap .col { clip-path: inset(0 0 0 0); }
 .tape {
   position: absolute; z-index: 1; width: 60px; height: 20px; pointer-events: none;
   background: radial-gradient(rgba(255, 255, 255, .3) 1px, transparent 1.3px) 0 0 / 5px 5px, var(--ink);
@@ -297,7 +294,6 @@ a.project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 @media (hover: none) {
   .project:active, .hobby:active, .job:active, .links a:active { background: var(--tone-1), var(--white); }
-  .intro:active .snap .col { clip-path: inset(0 0 0 0); }
 }
 
 @media (max-width: 640px) {
@@ -346,7 +342,7 @@ h2 { border-bottom: 0; padding-bottom: 22px; background: url(assets/tex/brush-ru
 .links a:hover { background: var(--ink); }
 .links a:hover span { color: var(--white); }
 .project:active, .hobby:active, .job:active, .links a:active { background: var(--g1); }
-.tape { background: var(--ink); }
+.tape { background: rgba(238, 236, 228, .74); box-shadow: inset 0 0 0 1px rgba(18, 18, 18, .24); backdrop-filter: blur(.6px); -webkit-backdrop-filter: blur(.6px); }
 
 /* ---------- Hand-inked (pen strokes drawn by ink.js) ---------- */
 .inked::before, .tile::before, .job::before, .links a::before { content: none !important; }
@@ -392,3 +388,16 @@ svg.pen.hov { opacity: 0; transition: opacity .2s; }
 .btn, .project .more, .links .k { font-size: 17px; }
 .hobby span { font-size: 17px; }
 .tagline { max-width: 340px; }
+
+/* C2 · Section colors: each heading takes the color of its section's icon */
+#about { --sec: #e0566b; } #experience { --sec: #d98410; } #projects { --sec: #e4533b; }
+#hobbies { --sec: #3e9a4d; } #resume { --sec: #3f6fd4; } #contact { --sec: #8a5bc9; }
+.tiles > :nth-child(1) { --sec: #e0566b; } .tiles > :nth-child(2) { --sec: #d98410; } .tiles > :nth-child(3) { --sec: #e4533b; }
+.tiles > :nth-child(4) { --sec: #3e9a4d; } .tiles > :nth-child(5) { --sec: #3f6fd4; } .tiles > :nth-child(6) { --sec: #8a5bc9; }
+.panel h2 { color: var(--sec); }
+.tile:hover { background: radial-gradient(color-mix(in srgb, var(--sec) 45%, transparent) .95px, transparent 1.3px) 0 0 / 5px 5px, var(--white); }
+.tile.on .lb, .tile[aria-current="page"] .lb { background: var(--sec); color: var(--white); border-color: var(--ink); }
+.btn:hover, .btn.primary:hover, .links a:hover { background: var(--sec); color: var(--white); }
+.project:hover { background: color-mix(in srgb, var(--sec) 18%, var(--white)); }
+.project:hover svg.pen.hov { color: var(--sec); }
+.panel-note a, .project .more { color: var(--sec); }
