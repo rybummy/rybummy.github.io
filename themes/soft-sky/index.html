@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryan Xu · Soft sky theme (archived)</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Ryan Xu, Data Science student at UC Berkeley working with data and AI.">
+  <meta name="theme-color" content="#d9e6f7">
+  <meta property="og:title" content="Ryan Xu">
+  <meta property="og:description" content="Data Science student at UC Berkeley working with data and AI.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../../assets/icons/about.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- LEFT THIRD: name on top, icon nav below -->
+    <aside class="side">
+      <div class="intro">
+        <p class="hello">Hi, I'm</p>
+        <h1 class="name">Ryan<br>Xu</h1>
+        <p class="tagline">Data Science student at UC Berkeley, building with data + AI.</p>
+      </div>
+
+      <nav class="tiles" aria-label="Sections">
+        <a class="tile" href="#about" data-tab="about">
+          <span class="ic"><img src="../../assets/icons/about.svg" alt="" width="40" height="40"></span>
+          <span class="lb">About Me</span>
+        </a>
+        <a class="tile" href="#experience" data-tab="experience">
+          <span class="ic"><img src="../../assets/icons/experience.svg" alt="" width="40" height="40"></span>
+          <span class="lb">Professional Experience</span>
+        </a>
+        <a class="tile" href="#projects" data-tab="projects">
+          <span class="ic"><img src="../../assets/icons/projects.svg" alt="" width="40" height="40"></span>
+          <span class="lb">Projects</span>
+        </a>
+        <a class="tile" href="#hobbies" data-tab="hobbies">
+          <span class="ic"><img src="../../assets/icons/hobbies.svg" alt="" width="40" height="40"></span>
+          <span class="lb">Personal Hobbies</span>
+        </a>
+        <a class="tile" href="#resume" data-tab="resume">
+          <span class="ic"><img src="../../assets/icons/resume.svg" alt="" width="40" height="40"></span>
+          <span class="lb">Resume</span>
+        </a>
+        <a class="tile" href="#contact" data-tab="contact">
+          <span class="ic"><img src="../../assets/icons/contact.svg" alt="" width="40" height="40"></span>
+          <span class="lb">Contact</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- RIGHT TWO-THIRDS: one panel shows at a time -->
+    <main class="card" id="content" tabindex="-1">
+
+      <section class="panel narrow" id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About me</h2>
+        <p class="lead">Hi, I'm Ryan, a Data Science student at UC Berkeley. I love the versatility of working with data + AI, which has led me to build AI tools at a Fortune 10 company, manage machine learning projects at a climate tech startup, and conduct research in AI interactions and recommendation systems. I'm drawn to work that blends technical depth with people-facing impact, so I'm open to a wide range of opportunities!</p>
+        <div class="chips">
+          <span class="chip">Berkeley, CA</span>
+          <span class="chip">UC Berkeley · Data Science</span>
+          <span class="chip">Open to opportunities</span>
+        </div>
+      </section>
+
+      <section class="panel wide" id="experience" aria-labelledby="exp-h">
+        <h2 id="exp-h">Professional experience</h2>
+
+        <article class="job">
+          <div class="when"><span class="date">Summer 2026</span><span>New York, NY</span></div>
+          <div class="what">
+            <h3>CVS Health <span class="role">· Data Science Intern</span></h3>
+            <p class="headline">Building AI tools to improve data science workflows</p>
+            <ul>
+              <li>Built an agentic AI assistant that cut Marketing Mix Model development from 3–5 days to under 6 hours</li>
+              <li>Automated Snowflake migration checks with a Claude Agent Skill, cutting validation time by 80% per source</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when"><span class="date">Summer 2025</span><span>Taipei, Taiwan</span></div>
+          <div class="what">
+            <h3>iDSSP <span class="role">· Machine Learning Research Intern</span></h3>
+            <p class="headline">Improving recommendations for local e-commerce</p>
+            <ul>
+              <li>Beat a leading transformer recommender (SASRec) by 2.5% with a variant that adds BERT product text embeddings</li>
+              <li>Built ETL pipelines over 50M+ e-commerce interactions to create lab-wide training datasets</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="when"><span class="date">Spring 2025</span><span>Berkeley, CA</span></div>
+          <div class="what">
+            <h3>HERO2 <span class="role">· Data Science Lead</span></h3>
+            <p class="headline">Managing an intern team that builds machine learning powered product features</p>
+            <ul>
+              <li>Led a 5-person team shipping ML models for trip classification and personalized notifications</li>
+              <li>Secured $10K in early grant funding by presenting research that showed product feasibility</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="projects" aria-labelledby="proj-h">
+        <h2 id="proj-h">Projects</h2>
+        <div class="grid projects">
+
+          <div class="project wip">
+            <span class="badge">Work in progress</span>
+            <h3>Cantonese/Mandarin Language Tutor Bot for Lazy ABCs</h3>
+            <p>Tried Duolingo: too much fluff. Tried Anki (flash cards): couldn't stick to the habit. Building a Canto/Mandarin language tutor bot using AI to personalize the program, interacting through text messages to reduce friction.</p>
+            <span class="meta">AI · SMS · Personalized learning</span>
+          </div>
+
+          <a class="project" href="https://github.com/rybummy/cph100-final-project">
+            <span class="kicker">Course project · CPH 100</span>
+            <h3>Device-Driven Inequity in Wearable Health Prediction</h3>
+            <p>How much do wearable health predictions drop when the same people have lower-quality device data? We simulate older watches, patchy wear and phone-only data across 11,894 OpenMHC participants to measure the gap and what drives it.</p>
+            <span class="meta">Python · XGBoost · LSM-2 embeddings · Fall 2026 · with Manal Ali</span>
+            <span class="more">View on GitHub ↗</span>
+          </a>
+
+          <a class="project" href="https://github.com/rybummy/U.S-Energy-Trends-Data-Visualization">
+            <span class="kicker">Data visualization</span>
+            <h3>U.S. Energy Trends Dashboard</h3>
+            <p>A geospatial dashboard that compares how U.S. states produce and consume renewable energy, built on the U.S. State Energy Data System.</p>
+            <span class="meta">Python · Sketchingpy · Pandas · GeoJSON · 2025</span>
+            <span class="more">View on GitHub ↗</span>
+          </a>
+
+          <a class="project" href="https://github.com/redcurryeater/robust-refusal">
+            <span class="kicker">Machine learning research · AI safety</span>
+            <h3>Directional Dropout: Making Refusal Harder to Remove</h3>
+            <p>Self-distills a language model while randomly ablating its refusal direction, then tests whether its safety holds up against abliteration, LoRA fine-tuning, pruning and prefilling attacks.</p>
+            <span class="meta">PyTorch · vLLM · LoRA · HarmBench</span>
+            <span class="more">View on GitHub ↗</span>
+          </a>
+
+          <!-- No public link yet: turn this into an <a class="project" href="..."> when there is one -->
+          <div class="project">
+            <span class="kicker">Machine learning research · Recommender systems</span>
+            <h3>Text-Aware Sequential Recommendation</h3>
+            <p>A variant of the SASRec transformer recommender that adds BERT product text embeddings, improving next-item accuracy by 2.5% on regional e-commerce data.</p>
+            <span class="meta">PyTorch · BERT · Transformers · 2025</span>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel" id="hobbies" aria-labelledby="hob-h">
+        <h2 id="hob-h">Personal hobbies</h2>
+        <ul class="grid hobbies">
+          <li class="hobby">Climbing / lifting</li>
+          <li class="hobby">Singing</li>
+          <li class="hobby">Video games</li>
+        </ul>
+      </section>
+
+      <section class="panel narrow" id="resume" aria-labelledby="res-h">
+        <h2 id="res-h">Resume</h2>
+        <p class="body">B.A. Data Science &amp; Applied Mathematics and M.A. Statistics &amp; Data Science at UC Berkeley. Open to a wide range of opportunities.</p>
+        <div class="buttons">
+          <a class="btn primary" href="../../assets/Ryan_Xu_Resume.pdf" target="_blank" rel="noopener">View resume ↗</a>
+          <a class="btn" href="../../assets/Ryan_Xu_Resume.pdf" download="Ryan_Xu_Resume.pdf">Download PDF</a>
+        </div>
+        <a class="preview" href="../../assets/Ryan_Xu_Resume.pdf" target="_blank" rel="noopener">
+          <img src="../../assets/resume-preview.jpg" alt="Preview of Ryan's resume, page one" width="820" height="1061" loading="lazy">
+        </a>
+      </section>
+
+      <section class="panel narrow" id="contact" aria-labelledby="con-h">
+        <h2 id="con-h">Contact</h2>
+        <p class="lead">Always happy to chat about data, AI, or new opportunities. Email is the best way to reach me.</p>
+        <div class="links">
+          <a href="mailto:ryanxu@berkeley.edu"><span class="k">Email</span><span class="v">ryanxu@berkeley.edu</span></a>
+          <a href="https://www.linkedin.com/in/ryan-xu-y/"><span class="k">LinkedIn</span><span class="v">in/ryan-xu-y</span></a>
+          <a href="https://github.com/rybummy"><span class="k">GitHub</span><span class="v">@rybummy</span></a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="../../script.js"></script>
+</body>
+</html>
