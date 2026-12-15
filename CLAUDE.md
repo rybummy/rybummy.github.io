@@ -23,7 +23,7 @@ When he does, update this file in the same change so it stays the source of trut
 
 ## Design: "H1 · Hand-inked"
 
-A printed manga page where the linework is drawn by hand-like pen strokes, with splashes of section color ("C2", Dec 15). `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. Color comes only from: Ryan's full-color photo, the pixel icons (on hover/active), and the section colors below. Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
+A printed manga page where the linework is drawn by hand-like pen strokes, in black and white except for Ryan's full-color photo ("Mono", Dec 15; Ryan tried per-section heading colors and chose this instead). `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. Color comes only from Ryan's full-color photo and the pixel icons (on hover/active). Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
 **No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy). Screentone dots only as a light accent, never dominant.
 
 Archived themes (standalone pages, marked noindex, share `script.js` and `assets/`):
@@ -47,18 +47,6 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 | `--ink-2` / `--ink-3` / `--muted` | `#1c1c1c` / `#2e2e2e` / `#4a4a4a` | Body copy and meta |
 | `--g1` / `--g2` / `--g3` | `#f2f2f0` / `#dcdcda` / `#9b9b99` | Flat grey shading (hover) |
 
-### Section colors (C2, end of `styles.css`)
-Each section heading (h2) is in its section's color, matched to its nav icon. Ryan's name stays black.
-| Section | Hex |
-|---|---|
-| About | `#e0566b` rose |
-| Experience | `#d98410` amber |
-| Projects | `#e4533b` coral |
-| Hobbies | `#3e9a4d` green |
-| Resume | `#3f6fd4` blue |
-| Contact | `#8a5bc9` purple |
-The same color (`--sec`) also fills the active tile's label, tints the tile's hover dots, fills buttons and contact rows on hover, tints project hover, and colors in-panel links. No other color anywhere.
-
 ### Type
 - **Anton**: the name and h2 headings.
 - **Comic Neue Bold** (`--letter`), uppercase: manga-style lettering for speech bubbles, narration boxes (tagline, dates, chips, kickers), tile labels, buttons, contact labels. Ryan chose it over Itim and Patrick Hand SC because it's closest to the lettering in his manga references.
@@ -72,14 +60,14 @@ The same color (`--sec`) also fills the active tile's label, tints the tile's ho
 - Light screentone dots: the name panel's sky band and tile hover only.
 - About Me is a large oval speech bubble. On desktop its tail runs from the bubble across both panel borders to Ryan's face in the photo; on phones it points down. "Hi, I'm" is a thought bubble (oval plus two small circles toward the photo).
 - Active tile: hand-drawn focus lines; hobbies hover: focus lines. Work-in-progress project: solid black panel. Buttons and contact rows fill black on hover.
-- Ryan's photo: right side of the name panel, tilted −2°, always full color (Ryan rejected B&W and a painted/drawn filter), held by four translucent tape strips. On phones it sits above the name.
+- Ryan's photo: right side of the name panel, tilted −2°, always full color (Ryan rejected B&W and a painted/drawn filter), held by four strips of masking tape (cream paper, torn ends, no outline; Ryan found outlined translucent tape buggy). On phones it sits above the name.
 - Motion is off under `prefers-reduced-motion`.
 
 ### Icons
 - 12×12 pixel art (`<rect>`s, crispEdges), 40px, original art; don't copy sprites from any game.
 
 ### Don'ts
-- No emoji, gradient washes, dark mode, extra fonts, or colors beyond the section palette.
+- No emoji, gradient washes, colored accents or headings, dark mode, extra fonts.
 - No Japanese text, sound effects, or illustrated characters. Don't flood panels with screentone dots.
 - No hatching or lines behind paragraphs.
 - No frameworks or build tools unless Ryan asks; keep it readable by hand.
