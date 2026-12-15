@@ -1,5 +1,7 @@
 /* =========================================================
-   Ryan Xu, personal site. Design: "X4 · Manga mix".
+   Ryan Xu, personal site. Design: "H1 · Hand-inked".
+   Frames, bubbles, hatching and focus lines are drawn as pen
+   strokes by ink.js; this file sets everything else.
    A printed manga page: thin shaky ink frames, tight white
    gutters, hand-lettered speech bubbles, and each panel shaded
    a different way (pen hatching, flat greys, solid ink, focus
@@ -19,7 +21,7 @@
 
 
   --display: 'Anton', 'Archivo', Impact, sans-serif;
-  --letter: 'Patrick Hand SC', 'Patrick Hand', 'Archivo', sans-serif;
+  --letter: 'Comic Neue', 'Archivo', sans-serif;
   --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Screentones */
@@ -345,3 +347,48 @@ h2 { border-bottom: 0; padding-bottom: 22px; background: url(assets/tex/brush-ru
 .links a:hover span { color: var(--white); }
 .project:active, .hobby:active, .job:active, .links a:active { background: var(--g1); }
 .tape { background: var(--ink); }
+
+/* ---------- Hand-inked (pen strokes drawn by ink.js) ---------- */
+.inked::before, .tile::before, .job::before, .links a::before { content: none !important; }
+.tile, .job, .project, .hobby, .links a, .btn, .preview, .chip, .when .date, .project .kicker, .tagline, .hobby span, .project.wip p, #about .lead, .hello, .panel h2 { position: relative; }
+.chip, .when .date, .project .kicker, .tagline, .hobby span, .project.wip p, .btn, .preview { border-color: transparent !important; }
+.project .badge { border-color: var(--ink); }
+#about .lead, .hello { border-color: transparent; }
+#about .lead::after, .hello::after { content: none; }
+h2 { background: none; border-bottom: 0; }
+.card::after { content: none; }
+.intro { background: linear-gradient(180deg, var(--g1) 0 46%, var(--white) 46%); }
+.tile.on, .tile[aria-current="page"] { background: var(--white); }
+.hobby:nth-child(1), .hobby:hover { background: var(--white); }
+.hobby:nth-child(2):hover { background: var(--ink); }
+.project:hover { background: var(--g1); }
+.project > *, .hobby > *, .links a > *, .tile > * { position: relative; z-index: 1; }
+svg.pen.act { opacity: 0; }
+.tile.on svg.pen.act, .tile[aria-current="page"] svg.pen.act { opacity: 1; }
+svg.pen.hov { opacity: 0; transition: opacity .2s; }
+.project:hover svg.pen.hov, .hobby:hover svg.pen.hov { opacity: 1; }
+.hobby:nth-child(2) svg.pen.hov { color: var(--white); }
+.project.wip svg.pen.frame { color: var(--ink); }
+#about .lead { background: transparent; isolation: isolate; margin-left: 4%; margin-right: 4%; }
+@media (max-width: 640px) { #about .lead { padding: 60px 46px 58px; margin-left: 0; margin-right: 0; } }
+.hello { border-radius: 50%; }
+.card > .panel { z-index: 5; }
+.lb { padding: 3px 7px 1px; border: 1.75px solid transparent; }
+.tile.on .lb, .tile[aria-current="page"] .lb { border-color: var(--ink); }
+@media (max-width: 640px) { #about .lead { margin-top: 26px; margin-bottom: 52px; padding: 70px 50px 64px; font-size: 16.5px; } }
+
+/* H1 refined: a little screentone back in the sky band and on tile hover */
+.intro { background: linear-gradient(180deg, transparent 0 46%, var(--white) 46%), var(--tone-1), var(--white); }
+.tile:hover { background: var(--tone-1), var(--white); }
+.tile.on:hover, .tile[aria-current="page"]:hover { background: var(--white); }
+/* Lettering: Comic Neue Bold, closer to classic manga lettering */
+:root { --letter: 'Comic Neue', 'Archivo', sans-serif; }
+.hello, .tagline, .chip, .when .date, .project .kicker, .project .badge, .lb, #about .lead, .btn, .links .k, .hobby span, .project .more { font-weight: 700; letter-spacing: 0; }
+#about .lead { font-size: 20px; line-height: 1.28; }
+.lb { font-size: 14px; }
+.chip, .when .date, .project .kicker, .project .badge { font-size: 14.5px; }
+.tagline { font-size: 17px; }
+.hello { font-size: 17px; }
+.btn, .project .more, .links .k { font-size: 17px; }
+.hobby span { font-size: 17px; }
+.tagline { max-width: 340px; }

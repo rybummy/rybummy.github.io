@@ -1,0 +1,347 @@
+/* =========================================================
+   Ryan Xu, personal site. Design: "X4 · Manga mix".
+   A printed manga page: thin shaky ink frames, tight white
+   gutters, hand-lettered speech bubbles, and each panel shaded
+   a different way (pen hatching, flat greys, solid ink, focus
+   lines, one light screentone). See CLAUDE.md.
+   ========================================================= */
+
+:root {
+  --paper: #fdfdfb;
+  --white: #ffffff;
+  --ink: #121212;
+  --ink-2: #1c1c1c;
+  --ink-3: #2e2e2e;
+  --muted: #4a4a4a;
+  --g1: #f2f2f0;            /* palest grey wash */
+  --g2: #dcdcda;            /* light grey */
+  --g3: #9b9b99;            /* mid grey (decor only) */
+
+
+  --display: 'Anton', 'Archivo', Impact, sans-serif;
+  --letter: 'Patrick Hand SC', 'Patrick Hand', 'Archivo', sans-serif;
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Screentones */
+  --tone-1: radial-gradient(rgba(18, 18, 18, .16) .9px, transparent 1.25px) 0 0 / 5px 5px;
+  --tone-2: radial-gradient(rgba(18, 18, 18, .30) 1.1px, transparent 1.45px) 0 0 / 5px 5px;
+  --hatch: repeating-linear-gradient(-48deg, rgba(18, 18, 18, .22) 0 1px, transparent 1px 5px);
+  --gutter: 12px;
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; }
+
+/* Printed panel frame: a thin ink line, slightly uneven */
+.inked { position: relative; }
+.inked::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.25px solid var(--ink);
+  filter: url(#ink);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------- The page: panels with tight white gutters ---------- */
+
+.page { min-height: 100vh; display: flex; flex-wrap: wrap; gap: var(--gutter); padding: 22px; isolation: isolate; }
+.side { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: var(--gutter); }
+.card { flex: 2 1 600px; min-width: 0; background: var(--white); padding: 48px clamp(22px, 4.5vw, 64px) 56px; outline: none; }
+
+/* Soft dot gradient in the card's top-right corner */
+.card::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 440px; max-width: 70%; height: 440px; pointer-events: none;
+  opacity: .8; z-index: 0;
+}
+.card > .panel { position: relative; z-index: 1;
+}
+
+@media (min-width: 1000px) {
+  .side { position: sticky; top: 22px; align-self: flex-start; height: calc(100vh - 44px); min-height: 620px; }
+}
+
+/* ---------- Name panel ---------- */
+
+.intro {
+  flex: 1 1 auto;
+  min-height: 440px;
+  overflow: hidden;
+  padding: 36px 28px 30px;
+  display: flex; flex-direction: column; gap: 16px; align-items: flex-start; justify-content: flex-end;
+}
+.intro > *:not(.speed) { position: relative; z-index: 1; }
+.speed { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .7; }
+
+/* "Hi, I'm" is a small speech bubble */
+.hello {
+  position: relative;
+  padding: 8px 18px 6px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--letter);
+  font-size: 20px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.hello::after {
+  content: ""; position: absolute; left: 22px; bottom: -11px; width: 14px; height: 14px;
+  background: var(--white); border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  transform: skewX(30deg) rotate(20deg);
+}
+
+.name {
+  font-family: var(--display); font-weight: 400; font-size: 104px; line-height: .9;
+  text-transform: uppercase; letter-spacing: .01em;
+  -webkit-text-stroke: 12px var(--white); paint-order: stroke fill;
+}
+
+/* Tagline is a narration box */
+.tagline {
+  background: var(--white); border: 1.75px solid var(--ink);
+  padding: 9px 13px 7px; max-width: 300px;
+  font-family: var(--letter); font-size: 19px; line-height: 1.2; text-transform: uppercase;
+}
+
+/* Photo, taped in with dotted ink tape */
+.intro > .snap {
+  position: absolute; z-index: 0; margin: 0; top: 36px; right: 26px; width: 44%; aspect-ratio: 4 / 5;
+  border: 2.25px solid var(--ink); background: var(--white); transform: rotate(-2deg);
+}
+.snap img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.snap .bw { filter: grayscale(1) contrast(1.3) brightness(1.05); }
+.snap .col { clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.6, 0, .2, 1); }
+.intro:hover .snap .col { clip-path: inset(0 0 0 0); }
+.tape {
+  position: absolute; z-index: 1; width: 60px; height: 20px; pointer-events: none;
+  background: radial-gradient(rgba(255, 255, 255, .3) 1px, transparent 1.3px) 0 0 / 5px 5px, var(--ink);
+  clip-path: polygon(0 0, 5px 14%, 0 29%, 5px 43%, 0 57%, 4px 71%, 0 86%, 6px 100%, 100% 100%, calc(100% - 5px) 86%, calc(100% - 1px) 71%, calc(100% - 5px) 57%, calc(100% - 1px) 43%, calc(100% - 5px) 29%, 100% 14%, calc(100% - 4px) 0);
+}
+.t-a { top: -8px; left: -21px; transform: rotate(-42deg); }
+.t-b { top: -8px; right: -21px; transform: rotate(42deg); }
+.t-c { bottom: -8px; left: -21px; transform: rotate(42deg); }
+.t-d { bottom: -8px; right: -21px; transform: rotate(-42deg); }
+.intro > .name { z-index: 2; }
+.intro > .hello, .intro > .tagline { z-index: 3; }
+
+/* ---------- Nav: a strip of small panels ---------- */
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.tile {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: 112px; padding: 14px 6px 10px;
+  background: var(--white);
+  color: var(--ink); text-decoration: none; cursor: pointer; outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s;
+}
+.tile::before { content: ""; position: absolute; inset: 0; border: 2.25px solid var(--ink); filter: url(#ink); pointer-events: none; }
+.tile .ic.inked::before { content: none; }
+.tile .ic { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1); }
+.tile .ic img, .tile .ic svg { display: block; width: 40px; height: 40px; image-rendering: pixelated; filter: grayscale(1) contrast(1.2); transition: filter .2s; }
+.tile:hover { background: var(--tone-1), var(--white); }
+.tile:hover .ic { transform: translateY(-3px) rotate(-4deg); }
+.tile:hover .ic img, .tile:hover .ic svg,
+.tile.on .ic img, .tile.on .ic svg,
+.tile[aria-current="page"] .ic img, .tile[aria-current="page"] .ic svg { filter: none; }
+.tile.on, .tile[aria-current="page"] { background: var(--tone-2), var(--g1); }
+.tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lb { font-family: var(--letter); font-size: 17px; text-transform: uppercase; line-height: 1.05; text-align: center; color: var(--ink); }
+.tile.on .lb, .tile[aria-current="page"] .lb { background: var(--white); border: 1.75px solid var(--ink); padding: 3px 7px 1px; }
+
+/* ---------- Content ---------- */
+
+.panel { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 24px; }
+.panel.narrow { max-width: 720px; }
+.panel.wide { max-width: 820px; }
+.panel[hidden] { display: none; }
+.js .panel { animation: turn .35s var(--ease-out) both; }
+html:not(.js) .panel + .panel { margin-top: 64px; }
+@keyframes turn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+h2 {
+  font-family: var(--display); font-weight: 400; font-size: 60px; line-height: .95;
+  text-transform: uppercase; letter-spacing: .01em;
+  padding-bottom: 12px; border-bottom: 2px solid var(--ink);
+}
+
+.lead { font-size: 19px; line-height: 1.6; color: var(--ink-2); }
+.body { font-size: 17px; line-height: 1.6; color: var(--ink-3); }
+
+/* About: a big oval speech bubble in lettering */
+#about .lead {
+  position: relative;
+  margin: 8px 0 44px;
+  padding: 46px 64px 44px;
+  background: var(--white);
+  border: 2.25px solid var(--ink);
+  border-radius: 50% / 46%;
+  font-family: var(--letter);
+  font-size: 22px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-align: center;
+}
+#about .lead::after {
+  content: ""; position: absolute; left: 34%; bottom: -35px; width: 60px; height: 48px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'%3E%3Cpath d='M4 0 Q14 22 2 46 Q30 30 44 0 Z' fill='%23fff'/%3E%3Cpath d='M4 2 Q14 22 2 46 Q30 30 44 2' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+}
+
+/* Narration boxes: chips, dates, kickers, buttons */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip, .when .date, .project .kicker, .project .badge {
+  background: var(--white); border: 1.75px solid var(--ink);
+  font-family: var(--letter); font-size: 17px; line-height: 1.1; padding: 5px 10px 3px; text-transform: uppercase;
+}
+
+.panel-note { margin-top: -8px; font-size: 15px; color: var(--muted); }
+.panel-note a { font-weight: 800; text-underline-offset: 3px; }
+
+/* Experience: each job is its own panel */
+.job {
+  position: relative;
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px;
+  padding: 26px 24px 24px;
+  background: var(--white);
+  transition: background .25s;
+}
+.job + .job { margin-top: calc(var(--gutter) - 24px); }
+.job::before { content: ""; position: absolute; inset: 0; border: 2.25px solid var(--ink); filter: url(#ink); pointer-events: none; }
+.job::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 45%; height: 100%; pointer-events: none;
+}
+.job:nth-of-type(2n)::after { right: auto; left: 0; transform: scaleX(-1); }
+.job:hover { background: var(--g1); }
+.job:hover::after { opacity: .8; }
+.job > * { position: relative; z-index: 1; }
+.when { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--muted); }
+.what { display: flex; flex-direction: column; gap: 8px; }
+.what h3 { font-size: 21px; font-weight: 800; }
+.what .role { font-size: 15px; font-weight: 600; color: var(--muted); }
+.what .headline { font-size: 17px; line-height: 1.45; font-weight: 700; }
+.what .story { font-size: 15px; line-height: 1.6; color: var(--ink-3); }
+.what ul { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.55; color: var(--ink-3); }
+
+/* Projects: an irregular panel grid; the WIP project is the wide top panel */
+.grid { display: grid; gap: var(--gutter); }
+.grid.projects { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.project {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px;
+  background: var(--white); color: var(--ink); text-decoration: none; transition: background .25s, transform .2s;
+}
+.project::before { border-width: 2.25px; }
+.project.wip { grid-column: 1 / -1; background: var(--hatch), var(--g1); }
+.project.wip > * { background-color: transparent; }
+.project.wip h3, .project.wip p { max-width: 640px; }
+.project.wip::before { border-style: solid; }
+.project.wip h3 { background: var(--white); align-self: flex-start; padding: 4px 8px; }
+.project.wip p { background: var(--white); padding: 10px 12px; border: 1.75px solid var(--ink); }
+.project:hover { background: var(--tone-1), var(--white); }
+.project.wip:hover { background: var(--hatch), var(--g2); }
+a.project:hover { transform: translate(-2px, -2px); }
+a.project:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.project h3 { font-size: 19px; font-weight: 800; line-height: 1.25; }
+.project p { font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+.project .kicker, .project .badge { align-self: flex-start; font-size: 16px; }
+.project .badge { background: var(--ink); color: var(--white); }
+.project .meta { font-size: 13px; color: var(--muted); }
+.project .more { margin-top: auto; font-family: var(--letter); font-size: 18px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Hobbies: three tall panels, each with its own tone */
+.grid.hobbies { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; }
+.hobby {
+  position: relative; min-height: 300px; display: flex; align-items: flex-end; padding: 18px;
+  font-family: var(--letter); font-size: 22px; text-transform: uppercase; transition: background .25s;
+}
+.hobby:nth-child(2) { background: var(--hatch), var(--white); }
+.hobby:nth-child(3) { background: var(--tone-2), var(--g1); }
+.hobby:hover { background: var(--tone-2), var(--g2); }
+
+.hobby span { background: var(--white); border: 1.75px solid var(--ink); padding: 6px 12px 4px; }
+
+/* Resume */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px 8px;
+  border: 2px solid var(--ink); background: var(--white); color: var(--ink); text-decoration: none;
+  font-family: var(--letter); font-size: 20px; text-transform: uppercase; transition: background .2s, transform .15s;
+}
+.btn:hover { background: var(--tone-1), var(--white); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--g2); }
+.btn.primary { background: var(--ink); color: var(--white); }
+.btn.primary:hover { background: var(--ink-3); color: var(--white); }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.preview { position: relative; display: block; max-width: 520px; border: 2px solid var(--ink); }
+.preview img { display: block; width: 100%; height: auto; }
+
+/* Contact: strips of panels */
+.links { display: flex; flex-direction: column; gap: var(--gutter); }
+.links a {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 16px 20px; background: var(--white); color: var(--ink); text-decoration: none; font-size: 17px;
+  transition: background .2s;
+}
+.links a::before { content: ""; position: absolute; inset: 0; border: 2.25px solid var(--ink); filter: url(#ink); pointer-events: none; }
+.links a:hover { background: var(--tone-1), var(--white); }
+.links .k { font-family: var(--letter); font-size: 21px; text-transform: uppercase; }
+.links .v { color: var(--ink-3); overflow-wrap: anywhere; text-align: right; }
+
+@media (hover: none) {
+  .project:active, .hobby:active, .job:active, .links a:active { background: var(--tone-1), var(--white); }
+  .intro:active .snap .col { clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 12px; --gutter: 10px; }
+  .intro { min-height: 0; padding: 26px 20px 22px; }
+  .intro > .snap { position: relative; top: auto; right: auto; width: 70%; margin: 10px 0 14px 8%; }
+  .name { font-size: 78px; }
+  .card { padding: 32px 18px 40px; }
+  h2 { font-size: 46px; }
+  #about .lead { font-size: 20px; padding: 34px 28px 32px; border-radius: 40% / 30%; }
+  .job { grid-template-columns: 1fr; gap: 8px; }
+  .grid.hobbies { grid-template-columns: 1fr; }
+  .hobby { min-height: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Mixed ink techniques (X4): each panel shaded a different way ---------- */
+/* Name panel: flat grey sky band, light pen hatching on top, speed lines kept */
+.intro { background: url(../../assets/tex/xh-fade-l.png) top left / 600px 420px no-repeat, linear-gradient(180deg, var(--g1) 0 46%, var(--white) 46%); }
+/* Headings get a dry-brush underline */
+h2 { border-bottom: 0; padding-bottom: 22px; background: url(../../assets/tex/brush-rule.png) left bottom / min(100%, 900px) 16px no-repeat; }
+/* Card corner: light cross-hatching instead of dots */
+.card::after { background: url(../../assets/tex/xh-corner-l.png) top right / 360px 360px no-repeat; opacity: 1; }
+/* Tiles: flat grey on hover, focus lines on the selected one */
+.tile:hover { background: var(--g1); }
+.tile.on, .tile[aria-current="page"] { background: url(../../assets/tex/focus.png) center / cover no-repeat, var(--white); }
+/* Experience: hatched corner, flat grey on hover */
+.job::after { display: none; }
+.job:hover { background: var(--g1); }
+/* Projects: the work-in-progress panel is solid ink; others shade flat grey */
+.project.wip { background: var(--ink); }
+.project.wip .meta { color: var(--white); }
+.project.wip .badge { background: var(--white); color: var(--ink); }
+.project.wip:hover { background: #2a2a2a; }
+.project:hover { background: url(../../assets/tex/xh-corner-l.png) top right / 150px 150px no-repeat, var(--g1); }
+/* Hobbies: three panels, three techniques (hatching, solid ink, a single screentone) */
+.hobby:nth-child(1) { background: url(../../assets/tex/xh-2.png) center / 800px 500px, var(--white); }
+.hobby:nth-child(2) { background: var(--ink); }
+.hobby:nth-child(3) { background: var(--tone-1), var(--g1); }
+.hobby:hover { background: url(../../assets/tex/focus.png) center / cover no-repeat, var(--white); }
+/* Buttons and contact rows ink in solid on hover */
+.btn:hover { background: var(--ink); color: var(--white); }
+.links a:hover { background: var(--ink); }
+.links a:hover span { color: var(--white); }
+.project:active, .hobby:active, .job:active, .links a:active { background: var(--g1); }
+.tape { background: var(--ink); }
