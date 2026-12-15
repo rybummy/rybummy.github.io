@@ -16,6 +16,7 @@ When he does, update this file in the same change so it stays the source of trut
 | `assets/icons/*.svg` | The six pixel-art nav icons (12×12 grid, original art). |
 | `themes/soft-sky/` | Archived previous theme (its own `index.html` + `styles.css`, shares `script.js` and `assets/`). Keep its copy in sync only if Ryan asks. |
 | `assets/Ryan_Xu_Resume.pdf` | The resume linked from the Resume panel. |
+| `assets/ryan-portrait.jpg` | Ryan's photo (4:5 crop of his sunset headshot), taped into the name panel. |
 | `assets/resume-preview.jpg` | Page-one image of the resume (820px wide). Regenerate when the PDF changes. |
 
 ## Design: "M2c · Ink panels"
@@ -52,6 +53,7 @@ All text is ink on white or on a hover color (all pass 4.5:1).
 ### Shape, texture and motion
 - Square corners everywhere except the About speech bubble (44px radius with a tail).
 - `.inked` boxes get a hand-drawn wobbly 3px border from the `#ink` SVG filter (`feTurbulence` + `feDisplacementMap`) defined at the top of `<body>`.
+- Ryan's photo sits in the name panel (right side, tilted −2°, 3px ink border), held by four dotted black "ink tape" corners with torn ends. Black and white at rest; the color photo wipes in left to right on hover. On phones it sits above the name.
 - Speed lines behind the name are a generated SVG (original art). Screentone dots fade from the card's top-right corner.
 - Hover flood = `var(--tone), var(--c)` (color plus a light halftone). Project and hobby cards also show a dotted offset shadow.
 - Tile hover: lift 4px, tilt −4°. Panels slide in 14px from the left. Everything turns off under `prefers-reduced-motion`.
