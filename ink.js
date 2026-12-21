@@ -167,6 +167,10 @@ function inkPage(root, O, getStroke) {
     }
     if (el.matches('.card')) { const H = Math.min(h, 360), W2 = Math.min(w, 420); const b = svgIn(el, 0, 'back'); hatch(b, w, H, Math.PI * .75, 5.2, (x, y) => 1.05 - Math.hypot((1 - x) * w / W2, y * H / 360) * 1.25, r); }
     if (isTile) { const b = svgIn(el, 0, 'back act'); focus(b, w, h, r); }
+    if (el.matches('.hobby')) {           // a hatched strip along the bottom only, clear of the label and caption
+      const n = [...el.parentNode.children].indexOf(el), band = Math.min(84, h * .4), ang = [Math.PI * .5 + .45, Math.PI * .75, Math.PI * .25][n % 3];
+      hatch(svgIn(el, 0, 'back'), w, h, ang, 5, (x, y) => (y * h - (h - band)) / band * 1.25 + (n % 2 ? x : 1 - x) * .35 - .1, r);
+    }
     if (el.matches('.project:not(.wip)')) hatch(svgIn(el, 0, 'back hov'), w, h, Math.PI * .75, 5, (x, y) => 1 - Math.hypot((1 - x) * w / 120, y * h / 80) * .9, r);
     const f = svgIn(el, 3, 'frame');
     const wpx = el.matches('.btn, .links a, .preview') ? W * .85 : isTile ? W * .95 : W;
