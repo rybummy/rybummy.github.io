@@ -392,12 +392,20 @@ svg.pen.hov { opacity: 0; transition: opacity .2s; }
 .btn, .project .more, .links .k { font-size: 17px; }
 .hobby span { font-size: 17px; }
 .tagline { max-width: 340px; }
-/* Hobbies, minimal (Ryan, Dec 21): plain white panels, flat grey on hover, caption as plain body text */
+/* Hobbies (Ryan, Dec 21): plain white panels, flat grey on hover, caption in manga lettering */
 .hobby, .hobby:nth-child(1), .hobby:nth-child(2), .hobby:nth-child(3) { background: var(--white); }
 .hobby:hover, .hobby:nth-child(2):hover { background: var(--g1); }
 .hobby { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 12px; min-height: 0; }
-.hobby p { position: relative; font-family: var(--font); font-size: 15px; line-height: 1.5; text-transform: none; color: var(--ink-3); }
+.hobby p { position: relative; font-family: var(--letter); font-weight: 700; font-size: 16px; line-height: 1.3; text-transform: uppercase; color: var(--ink); }
 @media (max-width: 640px) { .hobby { min-height: 0; } }
 /* Company name turns its brand color only while its experience box is hovered (Ryan, Dec 21) */
 .what .co { transition: color .2s; }
 .job:hover .co.cvs { color: var(--cvs-red); }
+/* Project with two links (GitHub + poster) and a figure beside the text */
+.project .links2 { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.project .links2 .more { margin-top: 0; color: var(--ink); }
+.project .links2 .more:hover { text-decoration-thickness: 2px; }
+.project.has-figure { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; align-items: center; }
+.project.has-figure .txt { display: flex; flex-direction: column; gap: 10px; align-self: stretch; }
+.project .figure { display: block; width: 100%; height: auto; background: var(--white); }
+@media (max-width: 640px) { .project.has-figure { grid-template-columns: 1fr; } }
