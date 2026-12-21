@@ -45,6 +45,7 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 | `--white` | `#ffffff` | Panels |
 | `--ink` | `#121212` | Lines, headings, text, solid-black panels |
 | `--ink-2` / `--ink-3` / `--muted` | `#1c1c1c` / `#2e2e2e` / `#4a4a4a` | Body copy and meta |
+| `--cvs-red` | `#cc0000` | "CVS Health" name on hover of its experience box only |
 | `--g1` / `--g2` / `--g3` | `#f2f2f0` / `#dcdcda` / `#9b9b99` | Flat grey shading (hover) |
 
 ### Type
@@ -67,7 +68,7 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 - 12×12 pixel art (`<rect>`s, crispEdges), 40px, original art; don't copy sprites from any game.
 
 ### Don'ts
-- No emoji, gradient washes, colored accents or headings, dark mode, extra fonts.
+- No emoji, gradient washes, colored accents or headings (one exception Ryan asked for: "CVS Health" in Experience turns `--cvs-red` `#cc0000` while its box is hovered), dark mode, extra fonts.
 - No Japanese text, sound effects, or illustrated characters. Don't flood panels with screentone dots.
 - No hatching or lines behind paragraphs.
 - No frameworks or build tools unless Ryan asks; keep it readable by hand.

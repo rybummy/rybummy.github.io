@@ -18,6 +18,7 @@
   --g1: #f2f2f0;            /* palest grey wash */
   --g2: #dcdcda;            /* light grey */
   --g3: #9b9b99;            /* mid grey (decor only) */
+  --cvs-red: #cc0000;       /* CVS Health name, on hover of its experience box only */
 
 
   --display: 'Anton', 'Archivo', Impact, sans-serif;
@@ -395,3 +396,6 @@ svg.pen.hov { opacity: 0; transition: opacity .2s; }
 .hobby { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; }
 .hobby p { position: relative; background: var(--white); border: 1.75px solid transparent; padding: 10px 12px 9px;
   font-family: var(--font); font-size: 15px; line-height: 1.45; text-transform: none; color: var(--ink-3); }
+/* Company name turns its brand color only while its experience box is hovered (Ryan, Dec 21) */
+.what .co { transition: color .2s; }
+.job:hover .co.cvs { color: var(--cvs-red); }
