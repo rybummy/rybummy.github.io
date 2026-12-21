@@ -57,10 +57,10 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 ### Ink rules (`ink.js`, settings in the `O` object at the bottom)
 - Frames: four even-width ink bands per panel with square caps, so corners are solid. Ryan does not want corners that thin, taper or overshoot.
 - Drawing must look identical on every tab and visit: strokes are seeded from the element's selector, section and index, never from its size. Don't add anything that changes layout between tabs (e.g. tile labels keep a fixed box).
-- Shading is orderly parallel hatching (one direction, evenly spaced, lines fade out gradually): name panel sky, card top-right corner, a strip along the bottom of each hobby panel (below the text, angle varies per panel), small corner on project hover. No random cross-hatch patches (Ryan disliked them).
+- Shading is orderly parallel hatching (one direction, evenly spaced, lines fade out gradually): name panel sky, card top-right corner, small corner on project hover. No random cross-hatch patches (Ryan disliked them).
 - Light screentone dots: the name panel's sky band and tile hover only.
 - About Me is a large oval speech bubble. On desktop its tail runs from the bubble across both panel borders to Ryan's face in the photo; on phones it points down. "Hi, I'm" is a thought bubble (oval plus two small circles toward the photo).
-- Active tile: hand-drawn focus lines; hobbies: white panels with the bottom hatch strip, flat grey on hover (Ryan found full-panel hatching/black/dots clashed with the captions, and fully plain too bare). Work-in-progress project: solid black panel. Buttons and contact rows fill black on hover.
+- Active tile: hand-drawn focus lines; hobbies: plain white panels, flat grey on hover (Ryan found hatched/black/dotted backgrounds clashed with the captions, and also rejected a hatched strip below them). Work-in-progress project: solid black panel. Buttons and contact rows fill black on hover.
 - Ryan's photo: right side of the name panel, tilted −2°, always full color (Ryan rejected B&W and a painted/drawn filter), held by four strips of masking tape (cream paper, torn ends, no outline; Ryan found outlined translucent tape buggy). On phones it sits above the name.
 - Motion is off under `prefers-reduced-motion`.
 
