@@ -23,7 +23,7 @@ When he does, update this file in the same change so it stays the source of trut
 
 ## Design: "H1 · Hand-inked"
 
-A printed manga page where the linework is drawn by hand-like pen strokes, in black and white except for Ryan's full-color photo ("Mono", Dec 15; Ryan tried per-section heading colors and chose this instead). `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. Color comes only from Ryan's full-color photo and the pixel icons (on hover/active). Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
+A printed manga page where the linework is drawn by hand-like pen strokes, in black and white except for Ryan's full-color photo ("Mono", Dec 15; Ryan tried per-section heading colors and chose this instead). `ink.js` draws every panel frame, speech bubble, heading underline, hatch line and focus line as SVG pen strokes (perfect-freehand, MIT, inlined) on load, on resize and on tab change. Color comes only from Ryan's full-color photo, the pixel icons (on hover/active) and his project chart. Live since Dec 15, 2026 (Ryan picked it on the mockup canvas after X4).
 **No Japanese characters, no sound-effect lettering, no illustrated people** (Ryan finds those "weeb" or AI-sloppy). Screentone dots only as a light accent, never dominant.
 
 Archived themes (standalone pages, marked noindex, share `script.js` and `assets/`):
@@ -82,6 +82,7 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 - Each hobby card has a short caption in Ryan's words (`.hobby p`, in Comic Neue lettering, uppercase, under the label; Ryan wants this page less formal). Typo fixes only.
 - Projects order: the work-in-progress tutor bot first, then the rest.
 - A project with a public link is an `<a class="project" href="...">` with a "View on GitHub ↗" line; one without is a `<div class="project">` with no link line.
+- A project with more than one link (e.g. GitHub + poster) is a `<div class="project">` with a `.links2` row of `<a class="more">` links. Device-Driven Inequity is a full-width `.has-figure` card: text left, Ryan's chart (`assets/cph100-chart.png`, full color, his choice) right, poster PDF at `assets/cph100-poster.pdf`. Ryan rejected a poster thumbnail (unreadable).
 
 ## Checking a change
 After changing `styles.css`, `script.js` or `ink.js`, bump the `?v=` on its tag in `index.html` so returning visitors don't get a stale cached copy.
