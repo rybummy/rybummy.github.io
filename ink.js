@@ -167,14 +167,12 @@ function inkPage(root, O, getStroke) {
     }
     if (el.matches('.card')) { const H = Math.min(h, 360), W2 = Math.min(w, 420); const b = svgIn(el, 0, 'back'); hatch(b, w, H, Math.PI * .75, 5.2, (x, y) => 1.05 - Math.hypot((1 - x) * w / W2, y * H / 360) * 1.25, r); }
     if (isTile) { const b = svgIn(el, 0, 'back act'); focus(b, w, h, r); }
-    if (el.matches('.hobby:nth-child(1)')) hatch(svgIn(el, 0, 'back'), w, h, Math.PI * .5 + .45, 5, (x, y) => 1.3 - y * .9, r, { jit: .05 });
-    if (el.matches('.hobby')) { const b = svgIn(el, 0, 'back hov'); focus(b, w, h, r); }
     if (el.matches('.project:not(.wip)')) hatch(svgIn(el, 0, 'back hov'), w, h, Math.PI * .75, 5, (x, y) => 1 - Math.hypot((1 - x) * w / 120, y * h / 80) * .9, r);
     const f = svgIn(el, 3, 'frame');
     const wpx = el.matches('.btn, .links a, .preview') ? W * .85 : isTile ? W * .95 : W;
     frame(f, w, h, wpx, r);
   });
-  each('.chip, .when .date, .project .kicker, .tagline, .hobby span, .hobby p, .project.wip p', (el, w, h, r) => frame(svgIn(el, 3, 'frame'), w, h, W * .62, r));
+  each('.chip, .when .date, .project .kicker, .tagline, .hobby span, .project.wip p', (el, w, h, r) => frame(svgIn(el, 3, 'frame'), w, h, W * .62, r));
   each('#about .lead', (el, w, h, r) => {
     const bg = svgIn(el, -1, 'bgf'), front = svgIn(el, 4, 'frame'), snap = root.querySelector('.snap'), me = el.getBoundingClientRect();
     let tail = { at: .55, width: .22, len: 34, dx: -22, grow: w < 500 ? 1.02 : 1.1, bg: bg };
