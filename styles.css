@@ -391,3 +391,7 @@ svg.pen.hov { opacity: 0; transition: opacity .2s; }
 .btn, .project .more, .links .k { font-size: 17px; }
 .hobby span { font-size: 17px; }
 .tagline { max-width: 340px; }
+/* Hobby captions: Ryan's one-liners in a white box under each label, so no shading sits behind the text */
+.hobby { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 10px; }
+.hobby p { position: relative; background: var(--white); border: 1.75px solid transparent; padding: 10px 12px 9px;
+  font-family: var(--font); font-size: 15px; line-height: 1.45; text-transform: none; color: var(--ink-3); }

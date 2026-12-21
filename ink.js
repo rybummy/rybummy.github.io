@@ -174,7 +174,7 @@ function inkPage(root, O, getStroke) {
     const wpx = el.matches('.btn, .links a, .preview') ? W * .85 : isTile ? W * .95 : W;
     frame(f, w, h, wpx, r);
   });
-  each('.chip, .when .date, .project .kicker, .tagline, .hobby span, .project.wip p', (el, w, h, r) => frame(svgIn(el, 3, 'frame'), w, h, W * .62, r));
+  each('.chip, .when .date, .project .kicker, .tagline, .hobby span, .hobby p, .project.wip p', (el, w, h, r) => frame(svgIn(el, 3, 'frame'), w, h, W * .62, r));
   each('#about .lead', (el, w, h, r) => {
     const bg = svgIn(el, -1, 'bgf'), front = svgIn(el, 4, 'frame'), snap = root.querySelector('.snap'), me = el.getBoundingClientRect();
     let tail = { at: .55, width: .22, len: 34, dx: -22, grow: w < 500 ? 1.02 : 1.1, bg: bg };

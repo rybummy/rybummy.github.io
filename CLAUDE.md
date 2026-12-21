@@ -78,6 +78,7 @@ To switch back, copy that folder's `index.html` and `styles.css` to the root, ch
 - Professional experience opens with a one-line `.panel-note` link to the Resume tab ("Just want the bullet points? See my resume →"), approved by Ryan.
 - Each experience entry can carry a short personal reflection in `<p class="story">` paragraphs under the headline. When an entry has one, Ryan may drop its resume bullets (CVS has none). These are Ryan's own words (typo fixes only): don't rewrite them.
 - When Ryan says "add" something, add it; don't replace existing items.
+- Each hobby card has a short caption in Ryan's words (`.hobby p`, a white inked box under the label). Typo fixes only.
 - Projects order: the work-in-progress tutor bot first, then the rest.
 - A project with a public link is an `<a class="project" href="...">` with a "View on GitHub ↗" line; one without is a `<div class="project">` with no link line.
 
